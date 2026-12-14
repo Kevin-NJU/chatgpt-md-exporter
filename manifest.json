@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Markdown Exporter (In-Page)",
+  "version": "1.0.0",
+  "description": "Injects an in-page Markdown export button directly into ChatGPT (supports Chrome --app window mode).",
+  "permissions": ["storage"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["src/hook-main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["src/hook-iso.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["src/parser.js", "src/dom-fallback.js", "src/ui.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
